@@ -4,7 +4,7 @@
 
 **Goal:** Improve the Julia Salomon portfolio through at most four evidence-led council review rounds.
 
-**Architecture:** Keep the existing static Astro site and bilingual content model. Use four independent fixed-model subagents per round, verify each issue in the browser and source, and have the reviewer who raised each accepted issue implement it in a separate commit. Run implementations sequentially to prevent overlapping edits. Do not share scores between reviewers or with reviewers in later rounds. Repeat against the updated site, stopping early when no meaningful verified issue remains.
+**Architecture:** Keep the existing static Astro site and bilingual content model. Use four independent fixed-model subagents per round, verify each issue in the browser and source, and assign each accepted issue to a subagent for a separate commit. The implementer need not be the reviewer who raised it. Run implementations sequentially to prevent overlapping edits. Do not share scores between reviewers or with reviewers in later rounds. Repeat against the updated site, stopping early when no meaningful verified issue remains.
 
 **Tech Stack:** Astro 5, MDX, Tailwind CSS v4, Bun, browser inspection, Git with Git LFS.
 
@@ -39,7 +39,7 @@
 - Modify only the exact source or content files confirmed in Task 2.
 - Add a focused test only when the change introduces behavior that the existing build cannot verify.
 
-- [ ] Assign one verified issue to the reviewer who raised it; ask that reviewer to make one small improvement without sharing any council scores.
+- [ ] Assign one verified issue to a subagent implementer; the implementer may differ from the reviewer who raised the issue. Share the verified issue and relevant context, but no council scores.
 - [ ] Run the smallest relevant check; use `bun run build` for layout, routing, content, or styling changes.
 - [ ] Recheck the affected route in the browser, including its locale and responsive layout when relevant.
 - [ ] Commit that improvement by itself with a short imperative subject. Do not include review artifacts or unrelated files.
