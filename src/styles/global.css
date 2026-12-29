@@ -21,6 +21,21 @@ body {
 	color: var(--color-text-dark);
 }
 
+:where(a, button, input, select, textarea, summary):focus-visible {
+	outline: 3px solid var(--color-text-dark);
+	outline-offset: 3px;
+}
+
+main :where(a, button, input, select, textarea, summary):focus-visible {
+	scroll-margin-block-start: 11rem;
+}
+
+@media (min-width: 640px) {
+	main :where(a, button, input, select, textarea, summary):focus-visible {
+		scroll-margin-block-start: 9rem;
+	}
+}
+
 /* Prose overrides */
 .prose blockquote {
 	margin-bottom: 0.25rem;
