@@ -75,7 +75,9 @@ const subtitle = subtitles[lang];
 	<div class="relative w-full overflow-hidden">
 		<img
 			src={`${base}/images/hero.jpg`}
-			alt="Julia Salomon"
+			alt={lang === 'en'
+				? 'Julia Salomon smiles while holding a bouquet of flowers, beside hand-lettered themes of playful thinking, creative methods, positive climate visions, engagement, imagination and active hope.'
+				: 'Julia Salomon lächelt und hält einen Blumenstrauß. Daneben stehen handgeschriebene Begriffe zu spielerischem Denken, kreativen Methoden, positiven Klimavisionen, Engagement, Vorstellungskraft und aktiver Hoffnung.'}
 			class="w-full h-auto"
 		/>
 	</div>
