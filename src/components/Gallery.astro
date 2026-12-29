@@ -12,6 +12,12 @@ interface Props {
 
 const { images } = Astro.props;
 const count = images.length;
+
+const localeLabels = {
+	en: { dialog: 'Image', of: 'of', close: 'Close', prev: 'Previous image', next: 'Next image' },
+	de: { dialog: 'Bild', of: 'von', close: 'Schließen', prev: 'Vorheriges Bild', next: 'Nächstes Bild' },
+} as const;
+const labels = localeLabels[Astro.currentLocale === 'en' ? 'en' : 'de'];
 ---
 <div class="photo-gallery">
 	{images.map((img, i) => (
@@ -25,28 +31,72 @@ const count = images.length;
 	const prev = i > 0 ? `#lb-${i - 1}` : undefined;
 	const next = i < count - 1 ? `#lb-${i + 1}` : undefined;
 	return (
-		<div id={`lb-${i}`} class="lightbox">
-			<a href="#_" class="lightbox-close" aria-label="Close">✕</a>
-			{prev && <a href={prev} class="lightbox-nav lightbox-prev" aria-label="Previous">‹</a>}
-			{next && <a href={next} class="lightbox-nav lightbox-next" aria-label="Next">›</a>}
+		<dialog id={`lb-${i}`} class="lightbox" aria-label={`${labels.dialog} ${i + 1} ${labels.of} ${count}: ${img.alt}`}>
+			<a href="#_" class="lightbox-close" aria-label={labels.close}>✕</a>
+			{prev && <a href={prev} class="lightbox-nav lightbox-prev" aria-label={labels.prev}>‹</a>}
+			{next && <a href={next} class="lightbox-nav lightbox-next" aria-label={labels.next}>›</a>}
 			<Image src={img.src} alt={img.alt} width={1600} height={Math.round(1600 * img.src.height / img.src.width)} class="lightbox-img" />
-		</div>
+		</dialog>
 	);
 })}
 
 <script>
-	document.addEventListener('keydown', (e) => {
-		const hash = location.hash;
-		if (!hash.startsWith('#lb-')) return;
-		const i = parseInt(hash.slice(4));
-		if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-			const next = document.getElementById(`lb-${i + 1}`);
-			if (next) { e.preventDefault(); location.hash = `lb-${i + 1}`; }
-		} else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-			const prev = document.getElementById(`lb-${i - 1}`);
-			if (prev) { e.preventDefault(); location.hash = `lb-${i - 1}`; }
-		} else if (e.key === 'Escape') {
-			e.preventDefault(); location.hash = '_';
+	const lightboxes = [...document.querySelectorAll<HTMLDialogElement>('dialog.lightbox')];
+
+	const show = (dialog: HTMLDialogElement, focusSelector = '.lightbox-close') => {
+		lightboxes.find((other) => other.open)?.close();
+		dialog.showModal();
+		const control = dialog.querySelector<HTMLElement>(focusSelector)
+			?? dialog.querySelector<HTMLElement>('.lightbox-close');
+		control?.focus();
+	};
+
+	// Clearing the hash stops the no-JS :target styles from keeping the overlay visible.
+	const openFromHash = () => {
+		const dialog = lightboxes.find(({ id }) => `#${id}` === location.hash);
+		if (!dialog) return;
+		location.replace('#_');
+		document.querySelector<HTMLElement>(`.photo-gallery-thumb[href="#${dialog.id}"]`)?.focus();
+		show(dialog);
+	};
+
+	document.addEventListener('click', (e) => {
+		if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+		const link = (e.target as Element).closest<HTMLAnchorElement>('.photo-gallery-thumb, .lightbox a');
+		if (!link) return;
+		e.preventDefault();
+
+		const current = link.closest<HTMLDialogElement>('dialog');
+		if (current && link.matches('.lightbox-close')) {
+			current.close();
+			return;
 		}
+
+		const target = lightboxes.find(({ id }) => `#${id}` === link.hash);
+		if (!target) return;
+		// Closing a dialog returns focus to the element focused before it opened.
+		if (!current) link.focus();
+		show(target, ['.lightbox-prev', '.lightbox-next'].find((selector) => link.matches(selector)));
 	});
+
+	document.addEventListener('keydown', (e) => {
+		const current = lightboxes.find((dialog) => dialog.open);
+		if (!current) return;
+
+		if (e.key === 'Escape') {
+			e.preventDefault();
+			current.close();
+			return;
+		}
+
+		const selector = ['ArrowRight', 'ArrowDown'].includes(e.key) ? '.lightbox-next'
+			: ['ArrowLeft', 'ArrowUp'].includes(e.key) ? '.lightbox-prev'
+			: undefined;
+		if (!selector) return;
+		e.preventDefault();
+		current.querySelector<HTMLElement>(selector)?.click();
+	});
+
+	window.addEventListener('hashchange', openFromHash);
+	openFromHash();
 </script>
