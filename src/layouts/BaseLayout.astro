@@ -41,6 +41,7 @@ const localeNav = {
 const navItems = localeNav[lang];
 const otherLocale = lang === 'en' ? 'de' : 'en';
 const switchHref = alternates[otherLocale];
+const switchLabel = { en: 'English', de: 'Deutsch' }[otherLocale];
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 const currentPath = Astro.url.pathname;
 const subtitle = subtitles[lang];
@@ -91,14 +92,14 @@ const subtitle = subtitles[lang];
 		<!-- Nav Section -->
 		<nav
 			aria-label={lang === 'en' ? 'Primary' : 'Hauptnavigation'}
-			class="sticky top-0 z-40 grid w-full grid-cols-2 gap-1.5 px-3 py-2 shadow-md sm:static sm:w-auto sm:grid-cols-3 sm:gap-1.5 sm:p-0 sm:pt-1 sm:shadow-none"
+			class="sticky top-0 z-40 grid w-full grid-cols-[1fr_1fr_auto] gap-1.5 px-2 py-2 shadow-md sm:static sm:w-auto sm:grid-cols-[repeat(3,1fr)_auto] sm:gap-1.5 sm:p-0 sm:pt-1 sm:shadow-none"
 			style="background-color: var(--color-highlight);"
 		>
 			{navItems.map((item) => {
 				const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
 				return (
 				<a
-					class="flex min-h-11 min-w-0 items-center justify-center rounded-xl border px-2.5 py-2 text-center text-sm font-bold leading-tight transition-colors sm:min-h-0 sm:px-3 sm:leading-normal"
+					class="flex min-h-11 min-w-0 items-center justify-center rounded-xl border px-1 py-2 text-center text-sm font-bold leading-tight transition-colors sm:min-h-0 sm:min-w-auto sm:leading-normal lg:px-3"
 					style={isActive
 						? "color: var(--color-text-dark); border-color: var(--color-text-dark); background-color: color-mix(in srgb, var(--color-white) 70%, transparent);"
 						: "color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"}
@@ -108,6 +109,17 @@ const subtitle = subtitles[lang];
 					{item.label}
 				</a>
 			)})}
+			<a
+				class="col-start-3 row-start-1 row-end-4 flex min-w-11 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-sm font-bold leading-tight sm:col-start-4 sm:row-end-3"
+				style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
+				href={switchHref}
+				lang={otherLocale}
+				hreflang={otherLocale}
+				aria-label={switchLabel}
+			>
+				<span aria-hidden="true">🌐</span>
+				{otherLocale.toUpperCase()}
+			</a>
 		</nav>
 	</div>
 	</header>
@@ -125,7 +137,7 @@ const subtitle = subtitles[lang];
 				</a>
 				<a class="inline-flex items-center gap-2 text-sm font-semibold" style="color: var(--color-text-dark);" href={switchHref}>
 					<span aria-hidden="true">🌐</span>
-					{lang === 'en' ? 'Deutsch' : 'English'}
+					{switchLabel}
 				</a>
 			</div>
 		</div>
