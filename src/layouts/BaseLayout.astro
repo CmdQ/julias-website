@@ -71,7 +71,15 @@ const hreflangAlternates = {
 	</head>
 	<body class="min-h-screen" style="background-color: rgb(10, 24, 34);">
 		<div class="mx-auto max-w-5xl" style="background-color: var(--color-bg-cream);">
+		<a
+			href="#main-content"
+			class="fixed left-4 top-4 z-50 -translate-y-24 rounded bg-white px-4 py-3 font-bold underline shadow-md focus:translate-y-0 focus:outline-2 focus:outline-offset-2"
+			style="color: var(--color-text-dark);"
+		>
+			{lang === 'en' ? 'Skip to main content' : 'Zum Hauptinhalt springen'}
+		</a>
 
+	<header>
 	<!-- Hero Image -->
 	<div class="relative w-full overflow-hidden">
 		<img
@@ -86,7 +94,7 @@ const hreflangAlternates = {
 
 		<!-- Name Section -->
 		<div class="w-full px-4 py-4 sm:w-auto sm:p-0" style="background-color: var(--color-highlight);">
-			<h1 class="m-0 text-3xl sm:text-[2rem] font-black drop-shadow-sm" style="color: var(--color-text-dark);">Julia Salomon</h1>
+			<a href={`${base}/${lang}/`} class="m-0 block text-3xl sm:text-[2rem] font-black drop-shadow-sm" style="color: var(--color-text-dark);">{siteName}</a>
 			<p class="mt-1 text-base sm:text-[1.1rem] font-semibold leading-snug whitespace-pre-line" style="color: var(--color-text-dark); opacity: 0.8;">{subtitle}</p>
 		</div>
 
@@ -112,8 +120,9 @@ const hreflangAlternates = {
 			)})}
 		</nav>
 	</div>
+	</header>
 
-	<main id="main-content" class="w-full px-6 py-12 sm:px-12">
+	<main id="main-content" tabindex="-1" class="w-full scroll-mt-40 px-6 py-12 sm:scroll-mt-32 sm:px-12">
 		<slot />
 	</main>
 
