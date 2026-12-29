@@ -137,7 +137,7 @@ const subtitle = subtitles[lang];
 				<a class="text-sm font-semibold hover:underline" style="color: var(--color-text-dark);" href={`${base}/${lang}/privacy/`}>
 					{lang === 'en' ? 'Privacy Notice' : 'Datenschutz'}
 				</a>
-				<a class="inline-flex items-center gap-2 text-sm font-semibold" style="color: var(--color-text-dark);" href={switchHref}>
+				<a class="inline-flex items-center gap-2 text-sm font-semibold hover:underline" style="color: var(--color-text-dark);" href={switchHref} lang={otherLocale} hreflang={otherLocale}>
 					<span aria-hidden="true">🌐</span>
 					{switchLabel}
 				</a>
