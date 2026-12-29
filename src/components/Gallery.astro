@@ -43,9 +43,16 @@ const labels = localeLabels[Astro.currentLocale === 'en' ? 'en' : 'de'];
 <script>
 	const lightboxes = [...document.querySelectorAll<HTMLDialogElement>('dialog.lightbox')];
 
+	const syncScrollLock = () => {
+		document.documentElement.classList.toggle('lightbox-open', lightboxes.some((dialog) => dialog.open));
+	};
+
+	lightboxes.forEach((dialog) => dialog.addEventListener('close', syncScrollLock));
+
 	const show = (dialog: HTMLDialogElement, focusSelector = '.lightbox-close') => {
 		lightboxes.find((other) => other.open)?.close();
 		dialog.showModal();
+		syncScrollLock();
 		const control = dialog.querySelector<HTMLElement>(focusSelector)
 			?? dialog.querySelector<HTMLElement>('.lightbox-close');
 		control?.focus();
@@ -62,6 +69,12 @@ const labels = localeLabels[Astro.currentLocale === 'en' ? 'en' : 'de'];
 
 	document.addEventListener('click', (e) => {
 		if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+		const dialog = (e.target as Element).closest<HTMLDialogElement>('dialog.lightbox');
+		if (dialog && e.target === dialog) {
+			dialog.close();
+			return;
+		}
+
 		const link = (e.target as Element).closest<HTMLAnchorElement>('.photo-gallery-thumb, .lightbox a');
 		if (!link) return;
 		e.preventDefault();
