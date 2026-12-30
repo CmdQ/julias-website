@@ -98,34 +98,75 @@ const subtitle = subtitles[lang];
 		<!-- Nav Section -->
 		<nav
 			aria-label={lang === 'en' ? 'Primary' : 'Hauptnavigation'}
-			class="sticky top-0 z-40 grid w-full grid-cols-[1fr_1fr_auto] gap-1.5 px-2 py-2 shadow-md sm:static sm:w-auto sm:gap-1.5 sm:p-0 sm:pt-1 sm:shadow-none md:grid-cols-[repeat(3,minmax(0,1fr))_auto]"
+			class="sticky top-0 z-40 w-full px-2 py-2 shadow-md sm:static sm:w-auto sm:p-0 sm:pt-1 sm:shadow-none"
 			style="background-color: var(--color-highlight);"
 		>
-			{navItems.map((item) => {
-				const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
-				return (
+			<div class="mobile-menu-row flex items-start gap-1.5 sm:hidden">
+				<details class="mobile-menu min-w-0 flex-1">
+					<summary
+						class="min-h-11 rounded-xl border px-3 py-2 text-center font-bold leading-7"
+						style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
+					>
+						{lang === 'en' ? 'Menu' : 'Menü'}
+					</summary>
+					<div class="grid grid-cols-2 gap-1.5 pt-1.5">
+						{navItems.map((item) => {
+							const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
+							return (
+								<a
+									class="flex min-h-11 min-w-0 items-center justify-center rounded-xl border px-1 py-2 text-center text-sm font-bold"
+									style={isActive
+										? "color: var(--color-text-dark); border-color: var(--color-text-dark); background-color: color-mix(in srgb, var(--color-white) 70%, transparent);"
+										: "color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"}
+									href={item.href}
+									aria-current={isActive ? 'page' : undefined}
+								>
+									{item.label}
+								</a>
+							);
+						})}
+					</div>
+				</details>
 				<a
-					class="flex min-h-11 min-w-0 items-center justify-center rounded-xl border px-1 py-2 text-center text-sm font-bold leading-tight transition-colors md:min-h-0 md:leading-normal lg:px-3"
-					style={isActive
-						? "color: var(--color-text-dark); border-color: var(--color-text-dark); background-color: color-mix(in srgb, var(--color-white) 70%, transparent);"
-						: "color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"}
-					href={item.href}
-					aria-current={isActive ? 'page' : undefined}
+					class="flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-sm font-bold leading-tight"
+					style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
+					href={switchHref}
+					lang={otherLocale}
+					hreflang={otherLocale}
+					aria-label={switchLabel}
 				>
-					{item.label}
+					<span aria-hidden="true">🌐</span>
+					{otherLocale.toUpperCase()}
 				</a>
-			)})}
-			<a
-				class="col-start-3 row-start-1 row-end-4 flex min-w-11 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-sm font-bold leading-tight md:col-start-4 md:row-end-3"
-				style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
-				href={switchHref}
-				lang={otherLocale}
-				hreflang={otherLocale}
-				aria-label={switchLabel}
-			>
-				<span aria-hidden="true">🌐</span>
-				{otherLocale.toUpperCase()}
-			</a>
+			</div>
+			<div class="desktop-menu hidden w-full grid-cols-[1fr_1fr_auto] gap-1.5 sm:grid sm:w-auto md:grid-cols-[repeat(3,minmax(0,1fr))_auto]">
+				{navItems.map((item) => {
+					const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
+					return (
+						<a
+							class="flex min-h-11 min-w-0 items-center justify-center rounded-xl border px-1 py-2 text-center text-sm font-bold leading-tight transition-colors md:min-h-0 md:leading-normal lg:px-3"
+							style={isActive
+								? "color: var(--color-text-dark); border-color: var(--color-text-dark); background-color: color-mix(in srgb, var(--color-white) 70%, transparent);"
+								: "color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"}
+							href={item.href}
+							aria-current={isActive ? 'page' : undefined}
+						>
+							{item.label}
+						</a>
+					);
+				})}
+				<a
+					class="col-start-3 row-start-1 row-end-4 flex min-w-11 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-sm font-bold leading-tight md:col-start-4 md:row-end-3"
+					style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
+					href={switchHref}
+					lang={otherLocale}
+					hreflang={otherLocale}
+					aria-label={switchLabel}
+				>
+					<span aria-hidden="true">🌐</span>
+					{otherLocale.toUpperCase()}
+				</a>
+			</div>
 		</nav>
 	</div>
 	</header>
