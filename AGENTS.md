@@ -6,7 +6,7 @@ A simple, fast, **static** portfolio for my wife (artist & education creator) wi
 ---
 
 ## 1) Non‑negotiables (constraints)
-- **Static only** (no server, no client JS by default). Future interactivity via Astro islands (opt‑in hydration) only if/when needed.
+- **Static only** (no server, no client JS by default). The root page uses a small script for browser-language detection. Future interactivity via Astro islands (opt‑in hydration) only if/when needed.
 - **Internationalization:** two locales (English/German) with SEO‑friendly URLs.
 - **Performance:** lightweight pages, optimized images, minimal CSS (Tailwind utilities).
 - **Accessibility:** alt text for artwork, logical headings, sufficient color contrast.
@@ -34,12 +34,14 @@ References:
 - **Dynamic routing:** Single `[locale]/[...slug].astro` file handles all pages for both locales (eliminates per-page duplication).
 - **Localized content** with Content Collections (frontmatter includes `locale: 'en' | 'de'`).
 - **Language switcher**: URL segment swap (`/en/...` ↔ `/de/...`), located in sticky header.
+- **Root language detection:** `/` selects the first supported browser language, falling back to English. Explicit `/en/` and `/de/` URLs are never redirected based on browser language. Without JavaScript, the root page offers links to both languages.
+- **Language tests:** Run `bun run build` before `bun run test:language`; the tests inspect the generated pages.
 - **HTML lang**: set per page from current route.
 - **Build-time validation:** `scripts/check-i18n-pages.mjs` ensures every page exists in both EN/DE (fails build if missing translation).
   - **IMPORTANT:** Always use **identical filenames** across locales (e.g., `privacy.md` in both `/en/` and `/de/`). The validation script compares filenames, not content or titles. Different filenames will break the build.
 - Optional: If we later want automatic route generation/fallbacks, adopt Astro's i18n config (`astro.config.* -> i18n.locales/defaultLocale`). [1](https://docs.astro.build/en/guides/internationalization/)
 
-**Out of scope for now:** domain‑per‑locale, auto‑redirect by `Accept-Language`.
+**Out of scope for now:** domain‑per‑locale, server-side auto‑redirect by `Accept-Language`.
 
 ---
 

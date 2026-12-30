@@ -2,5 +2,30 @@
 export const prerender = true;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-return Astro.redirect(`${base}/de/`);
 ---
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Choose a language · Julia Salomon</title>
+		<script is:inline define:vars={{ base }}>
+			const languages = navigator.languages?.length
+				? navigator.languages
+				: [navigator.language ?? ''];
+			const locale = languages
+				.map((language) => language.split('-')[0].toLowerCase())
+				.find((language) => language === 'en' || language === 'de') ?? 'en';
+			window.location.replace(`${base}/${locale}/`);
+		</script>
+	</head>
+	<body>
+		<main>
+			<h1>Choose a language / <span lang="de">Sprache auswählen</span></h1>
+			<ul>
+				<li><a href={`${base}/en/`} lang="en">English</a></li>
+				<li><a href={`${base}/de/`} lang="de">Deutsch</a></li>
+			</ul>
+		</main>
+	</body>
+</html>
