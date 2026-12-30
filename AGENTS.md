@@ -33,7 +33,7 @@ References:
 ## 3) i18n strategy (routing & content)
 - **Dynamic routing:** Single `[locale]/[...slug].astro` file handles all pages for both locales (eliminates per-page duplication).
 - **Localized content** with Content Collections (frontmatter includes `locale: 'en' | 'de'`).
-- **Language switcher**: URL segment swap (`/en/...` ↔ `/de/...`), located in sticky header.
+- **Language switcher**: URL segment swap (`/en/...` ↔ `/de/...`), located in the footer and, on mobile, the sticky header.
 - **Root language detection:** `/` selects the first supported browser language, falling back to English. Explicit `/en/` and `/de/` URLs are never redirected based on browser language. Without JavaScript, the root page offers links to both languages.
 - **Language tests:** Run `bun run build` before `bun run test:language`; the tests inspect the generated pages.
 - **HTML lang**: set per page from current route.

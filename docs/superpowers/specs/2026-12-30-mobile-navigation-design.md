@@ -14,7 +14,8 @@ language switch or adding client-side JavaScript.
 - Keep the locale switch visible beside the disclosure, with the full
   “English”/“Deutsch” label and styling that matches the menu control.
 - When expanded, show the existing six page links in two columns.
-- Keep the existing visible navigation from 640px and wider.
+- Keep the page links visible from 640px and wider; use the footer language
+  switch on desktop.
 - Preserve active-page semantics, navigation labels, link destinations,
   footer switch, and hero artwork.
 
@@ -36,5 +37,5 @@ The browser provides keyboard operation and expanded-state semantics for
 - Check 320px, 390px, 640px, 768px, and 1280px widths in both locales.
 - Confirm mobile starts collapsed, opens by keyboard and pointer, and exposes
   all links and the visible locale switch.
-- Confirm desktop keeps its current grid and no viewport has horizontal
-  overflow or overlapping navigation controls.
+- Confirm desktop keeps its page-link grid without a language switch, and no
+  viewport has horizontal overflow or overlapping navigation controls.

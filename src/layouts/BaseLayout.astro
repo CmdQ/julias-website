@@ -138,7 +138,7 @@ const subtitle = subtitles[lang];
 					{switchLabel}
 				</a>
 			</div>
-			<div class="desktop-menu hidden w-full grid-cols-[1fr_1fr_auto] gap-1.5 sm:grid sm:w-auto md:grid-cols-[repeat(3,minmax(0,1fr))_auto]">
+			<div class="desktop-menu hidden w-full grid-cols-2 gap-1.5 sm:grid sm:w-auto md:grid-cols-3">
 				{navItems.map((item) => {
 					const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
 					return (
@@ -154,17 +154,6 @@ const subtitle = subtitles[lang];
 						</a>
 					);
 				})}
-				<a
-					class="col-start-3 row-start-1 row-end-4 flex min-w-11 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-sm font-bold leading-tight md:col-start-4 md:row-end-3"
-					style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
-					href={switchHref}
-					lang={otherLocale}
-					hreflang={otherLocale}
-					aria-label={switchLabel}
-				>
-					<span aria-hidden="true">🌐</span>
-					{otherLocale.toUpperCase()}
-				</a>
 			</div>
 		</nav>
 	</div>

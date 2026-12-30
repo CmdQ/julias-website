@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Replace the tall mobile navigation with a compact native disclosure while keeping the locale switch visible and leaving the desktop grid unchanged.
+**Goal:** Replace the tall mobile navigation with a compact native disclosure while keeping the mobile and footer locale switches visible.
 
-**Architecture:** Keep one navigation landmark and render a mobile-only `<details>` menu plus a desktop link grid. Both layouts use the existing localized `navItems`, active-page logic, and locale destination; no client JavaScript is added.
+**Architecture:** Keep one navigation landmark and render a mobile-only `<details>` menu plus a desktop link grid. Both layouts use the existing localized `navItems` and active-page logic; the mobile and footer switches share the locale destination. No client JavaScript is added.
 
 **Tech Stack:** Astro, Tailwind CSS v4, native HTML `<details>` and `<summary>`, Bun, Playwright browser checks.
 
@@ -79,7 +79,7 @@ In `src/layouts/BaseLayout.astro`, keep the existing `navItems`, `switchHref`,
       {switchLabel}
     </a>
   </div>
-  <div class="desktop-menu hidden w-full grid-cols-[1fr_1fr_auto] gap-1.5 sm:grid sm:w-auto md:grid-cols-[repeat(3,minmax(0,1fr))_auto]">
+  <div class="desktop-menu hidden w-full grid-cols-2 gap-1.5 sm:grid sm:w-auto md:grid-cols-3">
     {navItems.map((item) => {
       const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
       return (
@@ -95,17 +95,6 @@ In `src/layouts/BaseLayout.astro`, keep the existing `navItems`, `switchHref`,
         </a>
       );
     })}
-    <a
-      class="col-start-3 row-start-1 row-end-4 flex min-w-11 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-sm font-bold leading-tight md:col-start-4 md:row-end-3"
-      style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
-      href={switchHref}
-      lang={otherLocale}
-      hreflang={otherLocale}
-      aria-label={switchLabel}
-    >
-      <span aria-hidden="true">🌐</span>
-      {otherLocale.toUpperCase()}
-    </a>
   </div>
 </nav>
 ```
@@ -156,9 +145,10 @@ for (const locale of ['de', 'en']) {
       if (await mobile.evaluate(el => el.open)) throw new Error(`${locale}/${width}: Enter did not close menu`);
     } else {
       if (await mobile.isVisible() || !(await desktop.isVisible())) throw new Error(`${locale}/${width}: wrong desktop layout`);
-      if (await desktop.locator('a').count() !== 7) throw new Error(`${locale}/${width}: expected six links and one locale switch`);
+      if (await desktop.locator('a').count() !== 6) throw new Error(`${locale}/${width}: expected six links`);
       if (await desktop.locator('a[aria-current="page"]').count() !== 1) throw new Error(`${locale}/${width}: active page missing`);
-      const switchLink = page.locator('nav .desktop-menu > a[hreflang]');
+      if (await desktop.locator('a[hreflang]').count() !== 0) throw new Error(`${locale}/${width}: desktop switch is present`);
+      const switchLink = page.locator('footer a[hreflang]');
       if (await switchLink.getAttribute('href') !== `/${otherLocale}/creative/`) throw new Error(`${locale}/${width}: wrong locale URL`);
       if (await switchLink.getAttribute('lang') !== otherLocale || await switchLink.getAttribute('hreflang') !== otherLocale) throw new Error(`${locale}/${width}: wrong locale metadata`);
     }
