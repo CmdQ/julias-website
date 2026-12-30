@@ -128,15 +128,14 @@ const subtitle = subtitles[lang];
 					</div>
 				</details>
 				<a
-					class="flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-sm font-bold leading-tight"
+					class="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-center font-bold leading-7"
 					style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
 					href={switchHref}
 					lang={otherLocale}
 					hreflang={otherLocale}
-					aria-label={switchLabel}
 				>
 					<span aria-hidden="true">🌐</span>
-					{otherLocale.toUpperCase()}
+					{switchLabel}
 				</a>
 			</div>
 			<div class="desktop-menu hidden w-full grid-cols-[1fr_1fr_auto] gap-1.5 sm:grid sm:w-auto md:grid-cols-[repeat(3,minmax(0,1fr))_auto]">

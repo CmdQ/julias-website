@@ -69,15 +69,14 @@ In `src/layouts/BaseLayout.astro`, keep the existing `navItems`, `switchHref`,
       </div>
     </details>
     <a
-      class="flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-sm font-bold leading-tight"
+      class="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-center font-bold leading-7"
       style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
       href={switchHref}
       lang={otherLocale}
       hreflang={otherLocale}
-      aria-label={switchLabel}
     >
       <span aria-hidden="true">🌐</span>
-      {otherLocale.toUpperCase()}
+      {switchLabel}
     </a>
   </div>
   <div class="desktop-menu hidden w-full grid-cols-[1fr_1fr_auto] gap-1.5 sm:grid sm:w-auto md:grid-cols-[repeat(3,minmax(0,1fr))_auto]">
@@ -138,6 +137,8 @@ for (const locale of ['de', 'en']) {
       if ((await summary.boundingBox()).height < 44) throw new Error(`${locale}/${width}: summary target too short`);
       const switchLink = page.locator('nav .mobile-menu-row > a');
       if (!(await switchLink.isVisible())) throw new Error(`${locale}/${width}: locale switch hidden`);
+      const switchLabel = otherLocale === 'de' ? 'Deutsch' : 'English';
+      if (!(await switchLink.innerText()).includes(switchLabel)) throw new Error(`${locale}/${width}: full locale label missing`);
       if (await switchLink.getAttribute('href') !== `/${otherLocale}/creative/`) throw new Error(`${locale}/${width}: wrong locale URL`);
       if (await switchLink.getAttribute('lang') !== otherLocale || await switchLink.getAttribute('hreflang') !== otherLocale) throw new Error(`${locale}/${width}: wrong locale metadata`);
 

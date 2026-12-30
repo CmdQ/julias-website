@@ -11,7 +11,8 @@ language switch or adding client-side JavaScript.
   “Menu”/“Menü” summary.
 - Keep the disclosure collapsed by default and sticky with the current
   navigation area.
-- Keep the locale switch visible beside the disclosure.
+- Keep the locale switch visible beside the disclosure, with the full
+  “English”/“Deutsch” label and styling that matches the menu control.
 - When expanded, show the existing six page links in two columns.
 - Keep the existing visible navigation from 640px and wider.
 - Preserve active-page semantics, navigation labels, link destinations,
