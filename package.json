@@ -8,7 +8,8 @@
     "preview": "bunx --bun astro preview",
     "astro": "bunx --bun astro",
     "check:i18n": "node scripts/check-i18n-pages.mjs",
-    "test:language": "node --test scripts/test-language-switching.test.mjs"
+    "test:language": "node --test scripts/test-language-switching.test.mjs",
+    "test:headings": "node --test scripts/test-heading-hierarchy.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "8",
