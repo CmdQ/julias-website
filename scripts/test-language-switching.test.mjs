@@ -7,7 +7,7 @@ const base = process.env.TEST_BASE ?? '';
 const root = await readFile('dist/index.html', 'utf8');
 
 function redirectFor(languages, language) {
-	const scripts = [...root.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+	const scripts = [...root.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)];
 	const script = scripts.find((match) => match[1].includes('navigator.language'));
 	assert.ok(script, 'root page must detect the browser language');
 
