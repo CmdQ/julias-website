@@ -10,8 +10,8 @@
     "check:i18n": "node scripts/check-i18n-pages.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "4",
-    "astro": "^5.15.9"
+    "@astrojs/mdx": "8",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.19",
