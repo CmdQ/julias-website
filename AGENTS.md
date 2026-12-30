@@ -96,6 +96,7 @@ References:
 - **Formatting:** Prettier (Astro + Tailwind plugin optional for class sorting).
 - **Linting:** keep minimal; rely on TypeScript + editor hints.
 - **Branches:** feature branches → PR → `main` (auto‑deploy).
+- **Handoff:** commit and push verified changes to the feature branch without waiting for a separate request. Fetch and check the target branch first; do not push directly to `main`.
 - **Do not mix package managers**; **do not commit multiple lockfiles**. Use `bun` for all package operations. [5](https://docs.astro.build/en/guides/deploy/github/)
 
 ---
