@@ -7,7 +7,8 @@
     "build": "bun scripts/check-i18n-pages.mjs && bunx --bun astro build",
     "preview": "bunx --bun astro preview",
     "astro": "bunx --bun astro",
-    "check:i18n": "node scripts/check-i18n-pages.mjs"
+    "check:i18n": "node scripts/check-i18n-pages.mjs",
+    "test:language": "node --test scripts/test-language-switching.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "8",
