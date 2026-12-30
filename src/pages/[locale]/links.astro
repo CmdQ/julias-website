@@ -44,8 +44,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString(
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Links · Julia Salomon</title>
 		{canonical && <link rel="canonical" href={canonical} />}
-		<link rel="alternate" hreflang="de" href={`${base}/de/links/`} />
-		<link rel="alternate" hreflang="en" href={`${base}/en/links/`} />
+		<link rel="alternate" hreflang="de" href={new URL(`${base}/de/links/`, Astro.site ?? Astro.url).toString()} />
+		<link rel="alternate" hreflang="en" href={new URL(`${base}/en/links/`, Astro.site ?? Astro.url).toString()} />
 		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
 	</head>
 	<body class="min-h-screen">
