@@ -21,6 +21,25 @@ body {
 	color: var(--color-text-dark);
 }
 
+:where(a, button, input, select, textarea, summary):focus-visible {
+	outline: 3px solid var(--color-text-dark);
+	outline-offset: 3px;
+}
+
+html.lightbox-open {
+	overflow: hidden;
+}
+
+main :where(a, button, input, select, textarea, summary):focus-visible {
+	scroll-margin-block-start: 11rem;
+}
+
+@media (min-width: 640px) {
+	main :where(a, button, input, select, textarea, summary):focus-visible {
+		scroll-margin-block-start: 9rem;
+	}
+}
+
 /* Prose overrides */
 .prose blockquote {
 	margin-bottom: 0.25rem;
@@ -39,6 +58,15 @@ body {
 	color: var(--color-text-dark);
 }
 
+.prose :where(p, h1, h2, h3, h4, ul, ol, blockquote) {
+	max-width: 70ch;
+}
+
+.prose :where(h1, h2, h3, h4) {
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+
 /* Photo gallery grid */
 .photo-gallery {
 	display: grid;
@@ -50,11 +78,12 @@ body {
 .photo-gallery img {
 	width: 100%;
 	height: 200px;
-	object-fit: cover;
+	object-fit: contain;
+	margin-block: 0;
 	border-radius: 0.5rem;
 }
 
-/* Lightbox (CSS only, no JS) */
+/* Lightbox: modal dialog, with :target as the no-JS fallback */
 .lightbox {
 	display: none;
 	position: fixed;
@@ -63,12 +92,15 @@ body {
 	left: 0;
 	width: 100%;
 	height: 100%;
+	max-width: none;
+	max-height: none;
 	background-color: rgba(0, 0, 0, 0.92);
 	justify-content: center;
 	align-items: center;
 }
 
-.lightbox:target {
+.lightbox:target,
+.lightbox[open] {
 	display: flex;
 }
 
@@ -86,35 +118,46 @@ body {
 	position: absolute;
 	top: 1rem;
 	right: 1.5rem;
+	display: flex;
+	width: 3rem;
+	height: 3rem;
+	align-items: center;
+	justify-content: center;
 	color: white;
 	font-size: 2rem;
 	text-decoration: none;
 	z-index: 1001;
 	line-height: 1;
-	opacity: 0.7;
-	transition: opacity 0.2s;
+	border-radius: 9999px;
+	background-color: rgba(0, 0, 0, 0.75);
 }
 
-.lightbox-close:hover {
-	opacity: 1;
+.lightbox :where(a, button):focus-visible {
+	outline-color: white;
+	box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.9);
 }
 
 .lightbox-nav {
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
+	display: flex;
+	width: 3.5rem;
+	height: 3.5rem;
+	align-items: center;
+	justify-content: center;
 	color: white;
 	font-size: 3rem;
 	text-decoration: none;
 	z-index: 1001;
-	padding: 1rem;
-	opacity: 0.6;
-	transition: opacity 0.2s;
+	border-radius: 9999px;
+	background-color: rgba(0, 0, 0, 0.75);
 	user-select: none;
 }
 
+.lightbox-close:hover,
 .lightbox-nav:hover {
-	opacity: 1;
+	background-color: rgba(0, 0, 0, 0.9);
 }
 
 .lightbox-prev {

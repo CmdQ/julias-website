@@ -1,20 +1,16 @@
 ---
 import '../styles/global.css';
 
-interface AlternateLinks {
-	en?: string;
-	de?: string;
-}
-
 interface Props {
 	lang: 'en' | 'de';
 	title: string;
 	description?: string;
-	alternates?: AlternateLinks;
+	alternates: Record<'en' | 'de', string>;
+	noindex?: boolean;
 }
 
 const siteName = 'Julia Salomon';
-const { lang, title, description, alternates = {} }: Props = Astro.props;
+const { lang, title, description, alternates, noindex = false }: Props = Astro.props;
 const pageTitle = title ? `${title} · ${siteName}` : siteName;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -45,15 +41,11 @@ const localeNav = {
 
 const navItems = localeNav[lang];
 const otherLocale = lang === 'en' ? 'de' : 'en';
-const switchHref = alternates[otherLocale] ?? `${base}/${otherLocale}/`;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const switchHref = alternates[otherLocale];
+const switchLabel = { en: 'English', de: 'Deutsch' }[otherLocale];
+const canonical = !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 const currentPath = Astro.url.pathname;
 const subtitle = subtitles[lang];
-
-const hreflangAlternates = {
-	en: alternates.en ?? `${base}/en/`,
-	de: alternates.de ?? `${base}/de/`,
-};
 ---
 <!DOCTYPE html>
 <html lang={lang} class="min-h-full">
@@ -62,71 +54,125 @@ const hreflangAlternates = {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
+		{noindex && <meta name="robots" content="noindex" />}
 		{canonical && <link rel="canonical" href={canonical} />}
 		{description && <meta name="description" content={description} />}
-		{Object.entries(hreflangAlternates).map(([locale, href]) => (
-			<link rel="alternate" hreflang={locale} href={href} />
+		{!noindex && Object.entries(alternates).map(([locale, href]) => (
+			<link rel="alternate" hreflang={locale} href={new URL(href, Astro.site)} />
 		))}
 		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
 	</head>
 	<body class="min-h-screen" style="background-color: rgb(10, 24, 34);">
 		<div class="mx-auto max-w-5xl" style="background-color: var(--color-bg-cream);">
+		<a
+			href="#main-content"
+			class="fixed left-4 top-4 z-50 -translate-y-24 rounded bg-white px-4 py-3 font-bold underline shadow-md focus:translate-y-0 focus:outline-2 focus:outline-offset-2"
+			style="color: var(--color-text-dark);"
+		>
+			{lang === 'en' ? 'Skip to main content' : 'Zum Hauptinhalt springen'}
+		</a>
 
+	<header class="contents" role="banner">
 	<!-- Hero Image -->
 	<div class="relative w-full overflow-hidden">
 		<img
 			src={`${base}/images/hero.jpg`}
-			alt="Julia Salomon"
+			alt={lang === 'en'
+				? 'Julia Salomon smiles while holding a bouquet of flowers, beside hand-lettered themes of playful thinking, creative methods, positive climate visions, engagement, imagination and active hope.'
+				: 'Julia Salomon lächelt und hält einen Blumenstrauß. Daneben stehen handgeschriebene Begriffe zu spielerischem Denken, kreativen Methoden, positiven Klimavisionen, Engagement, Vorstellungskraft und aktiver Hoffnung.'}
+			width="1920"
+			height="819"
 			class="w-full h-auto"
 		/>
 	</div>
 
 	<!-- Navigation Wrapper -->
-	<div class="contents sm:sticky sm:top-0 sm:z-40 sm:flex sm:w-full sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3 lg:px-6" style="background-color: var(--color-highlight);">
+	<div class="contents sm:sticky sm:top-0 sm:z-40 sm:flex sm:w-full sm:flex-row sm:items-start sm:justify-between sm:px-4 sm:py-3 lg:px-6" style="background-color: var(--color-highlight);">
 
 		<!-- Name Section -->
 		<div class="w-full px-4 py-4 sm:w-auto sm:p-0" style="background-color: var(--color-highlight);">
-			<h1 class="m-0 text-3xl sm:text-[2rem] font-black drop-shadow-sm" style="color: var(--color-text-dark);">Julia Salomon</h1>
+			<a href={`${base}/${lang}/`} class="m-0 block text-3xl sm:text-[2rem] font-black drop-shadow-sm" style="color: var(--color-text-dark);">{siteName}</a>
 			<p class="mt-1 text-base sm:text-[1.1rem] font-semibold leading-snug whitespace-pre-line" style="color: var(--color-text-dark); opacity: 0.8;">{subtitle}</p>
 		</div>
 
 		<!-- Nav Section -->
 		<nav
 			aria-label={lang === 'en' ? 'Primary' : 'Hauptnavigation'}
-			class="sticky top-0 z-40 grid w-full grid-cols-3 gap-1 px-4 py-2 shadow-md sm:static sm:w-auto sm:gap-1.5 sm:p-0 sm:shadow-none"
+			class="sticky top-0 z-40 w-full px-2 py-2 shadow-md sm:static sm:w-auto sm:p-0 sm:pt-1 sm:shadow-none"
 			style="background-color: var(--color-highlight);"
 		>
-			{navItems.map((item) => {
-				const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
-				return (
+			<div class="mobile-menu-row flex items-start gap-1.5 sm:hidden">
+				<details class="mobile-menu min-w-0 flex-1">
+					<summary
+						class="min-h-11 rounded-xl border px-3 py-2 text-center font-bold leading-7"
+						style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
+					>
+						{lang === 'en' ? 'Menu' : 'Menü'}
+					</summary>
+					<div class="grid grid-cols-2 gap-1.5 pt-1.5">
+						{navItems.map((item) => {
+							const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
+							return (
+								<a
+									class="flex min-h-11 min-w-0 items-center justify-center rounded-xl border px-1 py-2 text-center text-sm font-bold"
+									style={isActive
+										? "color: var(--color-text-dark); border-color: var(--color-text-dark); background-color: color-mix(in srgb, var(--color-white) 70%, transparent);"
+										: "color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"}
+									href={item.href}
+									aria-current={isActive ? 'page' : undefined}
+								>
+									{item.label}
+								</a>
+							);
+						})}
+					</div>
+				</details>
 				<a
-					class="rounded-xl px-3 py-2 text-center text-sm font-bold transition-colors border"
-					style={isActive
-						? "color: var(--color-text-dark); border-color: var(--color-text-dark); background-color: color-mix(in srgb, var(--color-white) 70%, transparent);"
-						: "color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"}
-					href={item.href}
-					aria-current={isActive ? 'page' : undefined}
+					class="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-center font-bold leading-7"
+					style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
+					href={switchHref}
+					lang={otherLocale}
+					hreflang={otherLocale}
 				>
-					{item.label}
+					<span aria-hidden="true">🌐</span>
+					{switchLabel}
 				</a>
-			)})}
+			</div>
+			<div class="desktop-menu hidden w-full grid-cols-2 gap-1.5 sm:grid sm:w-auto md:grid-cols-3">
+				{navItems.map((item) => {
+					const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
+					return (
+						<a
+							class="flex min-h-11 min-w-0 items-center justify-center rounded-xl border px-1 py-2 text-center text-sm font-bold leading-tight transition-colors md:min-h-0 md:leading-normal lg:px-3"
+							style={isActive
+								? "color: var(--color-text-dark); border-color: var(--color-text-dark); background-color: color-mix(in srgb, var(--color-white) 70%, transparent);"
+								: "color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"}
+							href={item.href}
+							aria-current={isActive ? 'page' : undefined}
+						>
+							{item.label}
+						</a>
+					);
+				})}
+			</div>
 		</nav>
 	</div>
+	</header>
 
-	<main id="main-content" class="w-full px-6 py-12 sm:px-12">
+	<main id="main-content" tabindex="-1" class="w-full scroll-mt-40 px-6 py-12 sm:scroll-mt-32 sm:px-12">
 		<slot />
 	</main>
 
 	<footer style="background-color: var(--color-bg-cream);">
 		<div class="flex w-full flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
-			<p class="m-0 text-sm" style="color: var(--color-text-dark); opacity: 0.7;">© {new Date().getFullYear()} Julia Salomon</p>
+			<p class="m-0 text-sm" style="color: var(--color-text-dark);">© {new Date().getFullYear()} Julia Salomon</p>
 			<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
 				<a class="text-sm font-semibold hover:underline" style="color: var(--color-text-dark);" href={`${base}/${lang}/privacy/`}>
 					{lang === 'en' ? 'Privacy Notice' : 'Datenschutz'}
 				</a>
-				<a class="inline-flex items-center gap-2 text-sm font-semibold" style="color: var(--color-text-dark);" href={switchHref}>
+				<a class="inline-flex items-center gap-2 text-sm font-semibold hover:underline" style="color: var(--color-text-dark);" href={switchHref} lang={otherLocale} hreflang={otherLocale}>
 					<span aria-hidden="true">🌐</span>
-					{lang === 'en' ? 'Deutsch' : 'English'}
+					{switchLabel}
 				</a>
 			</div>
 		</div>

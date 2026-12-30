@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const alternates = {
+	en: `${base}/en/`,
+	de: `${base}/de/`,
+};
+---
+<BaseLayout
+	lang="en"
+	title="Page not found"
+	description="The page you requested could not be found."
+	alternates={alternates}
+	noindex
+>
+	<article class="prose prose-lg prose-slate max-w-none">
+		<h1>Page not found</h1>
+		<p>The page you requested does not exist or may have moved.</p>
+		<p><a href={alternates.en}>Go to the English home page</a></p>
+
+		<section lang="de">
+			<h2>Seite nicht gefunden</h2>
+			<p>Die angeforderte Seite wurde nicht gefunden oder verschoben.</p>
+			<p><a href={alternates.de}>Zur deutschen Startseite</a></p>
+		</section>
+	</article>
+</BaseLayout>
