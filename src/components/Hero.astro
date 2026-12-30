@@ -1,0 +1,29 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+	title: string;
+	lead?: string;
+	variant: 'stage' | 'flip' | 'banner' | 'showcase';
+	image?: ImageMetadata;
+	imageAlt?: string;
+	action?: { label: string; href: string };
+}
+
+const { title, lead, variant, image, imageAlt = '', action } = Astro.props;
+const isStage = variant === 'stage' || variant === 'flip';
+---
+<section class:list={['hero', 'hem', isStage ? 'hero--stage' : `hero--${variant}`, variant === 'flip' && 'hero--flip']}>
+	<div class="intro">
+		<h1>{title}</h1>
+		{lead && <p class="lead">{lead}</p>}
+		{action && <a class="btn" href={action.href}>{action.label}</a>}
+	</div>
+	{image && isStage && (
+		<Image class="petal" src={image} alt={imageAlt} width={819} height={819} fit="cover" position="top" widths={[410, 819]} sizes="(min-width: 60rem) 44vw, 90vw" loading="eager" fetchpriority="high" />
+	)}
+	{image && !isStage && (
+		<Image class="cover" src={image} alt={imageAlt} widths={[640, 1280, 1920]} sizes="(min-width: 90rem) 1312px, 92vw" loading="eager" fetchpriority="high" />
+	)}
+</section>

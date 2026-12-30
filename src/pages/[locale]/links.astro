@@ -38,7 +38,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString(
 ---
 
 <!DOCTYPE html>
-<html lang={lang} class="min-h-full">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,32 +48,23 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString(
 		<link rel="alternate" hreflang="en" href={new URL(`${base}/en/links/`, Astro.site ?? Astro.url).toString()} />
 		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
 	</head>
-	<body class="min-h-screen">
-		<main class="mx-auto flex min-h-screen max-w-lg flex-col px-6 py-12 sm:py-16">
-			<header class="text-center">
-				<h1 class="text-4xl font-black">Julia Salomon</h1>
-				<p class="mx-auto mt-3 max-w-sm text-lg font-semibold">{subtitle}</p>
-			</header>
+	<body class="plain">
+		<main>
+			<h1>Julia Salomon</h1>
+			<p class="lead">{subtitle}</p>
 
-			<div class="mt-10 grid gap-4">
-				{links.map(({ href, label }) => (
-					<a
-						href={href}
-						class="block rounded-xl border-2 px-6 py-4 text-center text-lg font-bold transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4"
-						style="border-color: var(--color-text-dark); background-color: var(--color-highlight);"
-					>{label[lang]}</a>
-				))}
+			<div class="link-list">
+				{links.map(({ href, label }) => <a href={href}>{label[lang]}</a>)}
 			</div>
-
-			<footer class="mt-auto flex flex-wrap justify-center gap-x-6 gap-y-3 pt-12 text-sm font-semibold">
-				<a class="hover:underline" href={`${base}/${lang}/`}>Website</a>
-				<a class="hover:underline" href={`${base}/${lang}/privacy/`}>
-					{lang === 'de' ? 'Datenschutz' : 'Privacy Notice'}
-				</a>
-				<a class="hover:underline" href={`${base}/${otherLocale}/links/`} lang={otherLocale}>
-					{lang === 'de' ? 'English' : 'Deutsch'}
-				</a>
-			</footer>
 		</main>
+		<footer class="plain-links">
+			<a class="footer-link" href={`${base}/${lang}/`}>Website</a>
+			<a class="footer-link" href={`${base}/${lang}/privacy/`}>
+				{lang === 'de' ? 'Datenschutz' : 'Privacy Notice'}
+			</a>
+			<a class="footer-link" href={`${base}/${otherLocale}/links/`} lang={otherLocale}>
+				{lang === 'de' ? 'English' : 'Deutsch'}
+			</a>
+		</footer>
 	</body>
 </html>

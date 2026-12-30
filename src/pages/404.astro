@@ -14,15 +14,21 @@ const alternates = {
 	alternates={alternates}
 	noindex
 >
-	<article class="prose prose-lg prose-slate max-w-none">
-		<h1>Page not found</h1>
-		<p>The page you requested does not exist or may have moved.</p>
-		<p><a href={alternates.en}>Go to the English home page</a></p>
+	<article class="page">
+		<section class="hero hero--banner hem">
+			<div class="intro">
+				<h1>Page not found</h1>
+				<p class="lead">The page you requested does not exist or may have moved.</p>
+				<p><a href={alternates.en}>Go to the English home page</a></p>
+			</div>
+		</section>
 
-		<section lang="de">
+		<section class="aside" lang="de">
 			<h2>Seite nicht gefunden</h2>
-			<p>Die angeforderte Seite wurde nicht gefunden oder verschoben.</p>
-			<p><a href={alternates.de}>Zur deutschen Startseite</a></p>
+			<div class="mid flow">
+				<p>Die angeforderte Seite wurde nicht gefunden oder verschoben.</p>
+				<p><a href={alternates.de}>Zur deutschen Startseite</a></p>
+			</div>
 		</section>
 	</article>
 </BaseLayout>

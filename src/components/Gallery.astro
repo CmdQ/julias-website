@@ -21,8 +21,8 @@ const labels = localeLabels[Astro.currentLocale === 'en' ? 'en' : 'de'];
 ---
 <div class="photo-gallery">
 	{images.map((img, i) => (
-		<a href={`#lb-${i}`} class="photo-gallery-thumb">
-			<Image src={img.src} alt={img.alt} width={400} height={Math.round(400 * img.src.height / img.src.width)} />
+		<a href={`#lb-${i}`} class="photo-gallery-thumb" style={`--ratio: ${(img.src.width / img.src.height).toFixed(4)}`}>
+			<Image src={img.src} alt={img.alt} widths={[480, 800, 1312]} sizes="(min-width: 60rem) 50vw, 92vw" />
 		</a>
 	))}
 </div>
@@ -32,9 +32,9 @@ const labels = localeLabels[Astro.currentLocale === 'en' ? 'en' : 'de'];
 	const next = i < count - 1 ? `#lb-${i + 1}` : undefined;
 	return (
 		<dialog id={`lb-${i}`} class="lightbox" aria-label={`${labels.dialog} ${i + 1} ${labels.of} ${count}: ${img.alt}`}>
-			<a href="#_" class="lightbox-close" aria-label={labels.close}>✕</a>
-			{prev && <a href={prev} class="lightbox-nav lightbox-prev" aria-label={labels.prev}>‹</a>}
-			{next && <a href={next} class="lightbox-nav lightbox-next" aria-label={labels.next}>›</a>}
+			<a href="#_" class="lightbox-close" aria-label={labels.close}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></a>
+			{prev && <a href={prev} class="lightbox-nav lightbox-prev" aria-label={labels.prev}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></a>}
+			{next && <a href={next} class="lightbox-nav lightbox-next" aria-label={labels.next}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a>}
 			<Image src={img.src} alt={img.alt} width={1600} height={Math.round(1600 * img.src.height / img.src.width)} class="lightbox-img" />
 		</dialog>
 	);

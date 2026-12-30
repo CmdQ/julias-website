@@ -2,24 +2,110 @@
 title: "Home"
 heading: "Only what we can imagine, we can create"
 description: "Trainer for Positive Futures and Active Hope – Julia Salomon combines climate education with creative learning formats."
+lead: "I am Julia Salomon — trainer for positive futures, e-\u2060learning developer, climate activist and storyteller."
+hero: "stage"
+image: "../../../assets/images/portrait/blumen.jpg"
+imageAlt: "Julia Salomon smiles while holding a bouquet of flowers."
+action:
+  label: "Get in touch"
+  href: "/en/contact/"
 ---
+import { Image } from 'astro:assets';
+import paint from '../../../assets/images/portrait/farbe.jpg';
+import legoGruppe from '../../../assets/images/futopia/lego-gruppe.jpg';
+import alchemie from '../../../assets/images/creative/alchemie.jpg';
+import imagination from '../../../assets/images/futopia/imagination.jpg';
+import mantel from '../../../assets/images/haekeln/mantel.jpg';
 
-I am Julia Salomon — trainer for positive futures, e-learning developer, climate activist and storyteller.
+<section class="themes">
+
+<Image src={paint} alt="" widths={[1110]} />
+
+<ul aria-label="Themes">
+  <li>Playfulness as a mindset</li>
+  <li>Creative methods</li>
+  <li>Positive climate visions</li>
+  <li>Engagement</li>
+  <li class="loud">Imagination</li>
+  <li>Active hope</li>
+</ul>
+
+</section>
+
+<section class="aside">
 
 ## What drives me?
 
+<div>
+
+<div class="large">
+
 Supporting people in finding their very own way to contribute to a more sustainable world — with lasting commitment and joy.
+
+</div>
+
+<div class="gap">
 
 Since the age of 18, I have been active with Greenpeace, combining hands-on activism experience with academic expertise in political science, philosophy and a Master's in Communication for Social Change.
 
+</div>
+
+</div>
+
+</section>
+
+<section>
+
 ## What I do
+
+<div class="roles gap">
+
+<div class="role role--lead">
+
+<Image src={legoGruppe} alt="Participants combining Lego projects" class="photo" widths={[480, 800, 1312]} sizes="(min-width: 60rem) 50vw, 92vw" />
+
+<div class="mid">
 
 As a **workshop facilitator and public speaker**, my workshop series [Future Project](/en/zukunft/) invites participants to train their "imagination muscles" together — for a sustainable future we can truly look forward to.
 
-As a **freelance trainer and e-learning developer**, I help organisations deliver learning content that is engaging, inspiring and leaves participants with clear impulses for action.
+</div>
+
+</div>
+
+<div class="role">
+
+<Image src={alchemie} alt="Illustration of hands with a glittering spiral" class="photo" widths={[480, 800, 1312]} sizes="(min-width: 60rem) 50vw, 92vw" />
+
+As a **freelance trainer and e-&#8288;learning developer**, I help organisations deliver learning content that is engaging, inspiring and leaves participants with clear impulses for action.
+
+</div>
+
+<div class="role">
+
+<Image src={imagination} alt="Illustration of a woman with closed eyes — imagining a better world." class="photo" widths={[480, 800, 1312]} sizes="(min-width: 60rem) 50vw, 92vw" />
 
 As an **author**, I am passionately writing a solarpunk-inspired polyamorous climate fiction novel — because we need more exciting stories about the future we want to live in.
 
+</div>
+
+</div>
+
+</section>
+
+<section class="cream split">
+
+<Image src={mantel} alt="Julia Salomon in a long crocheted coat with a peace sign on the back, in front of a mural of a winged heart." class="photo photo--tall" widths={[480, 800, 1280]} sizes="(min-width: 60rem) 45vw, 92vw" />
+
+<div>
+
+<div class="mid">
+
 When I'm not at my desk, you'll find me crocheting, painting or dancing (swing & salsa), ideally among the giant ferns of Stanley Park or with the sun on my face at Wreck Beach in my beloved Vancouver.
 
-[Get in touch](/en/contact/)
+</div>
+
+<p class="gap"><a class="btn" href="/en/contact/">Get in touch</a></p>
+
+</div>
+
+</section>

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import bodyFont from '../assets/fonts/figtree-latin.woff2?url';
+import displayFont from '../assets/fonts/caprasimo-latin.woff2?url';
 
 interface Props {
 	lang: 'en' | 'de';
@@ -16,8 +18,8 @@ const pageTitle = title ? `${title} · ${siteName}` : siteName;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const subtitles = {
-	en: 'Trainer for Positive Futures\nand Active Hope',
-	de: 'Trainerin für positive Zukunftsvisionen\nund aktive Hoffnung',
+	en: 'Trainer for Positive Futures and Active Hope',
+	de: 'Trainerin für positive Zukunftsvisionen und aktive Hoffnung',
 } as const;
 
 const localeNav = {
@@ -44,11 +46,16 @@ const otherLocale = lang === 'en' ? 'de' : 'en';
 const switchHref = alternates[otherLocale];
 const switchLabel = { en: 'English', de: 'Deutsch' }[otherLocale];
 const canonical = !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const links = navItems.map((item) => ({
+	...item,
+	current: currentPath === item.href.replace(/\/$/, '') ? 'page' as const : undefined,
+	isContact: item.href.endsWith('/contact/'),
+}));
 const subtitle = subtitles[lang];
 ---
 <!DOCTYPE html>
-<html lang={lang} class="min-h-full">
+<html lang={lang} class="overflow-x-clip">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,123 +67,55 @@ const subtitle = subtitles[lang];
 		{!noindex && Object.entries(alternates).map(([locale, href]) => (
 			<link rel="alternate" hreflang={locale} href={new URL(href, Astro.site)} />
 		))}
+		{[displayFont, bodyFont].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
 		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
 	</head>
-	<body class="min-h-screen" style="background-color: rgb(10, 24, 34);">
-		<div class="mx-auto max-w-5xl" style="background-color: var(--color-bg-cream);">
-		<a
-			href="#main-content"
-			class="fixed left-4 top-4 z-50 -translate-y-24 rounded bg-white px-4 py-3 font-bold underline shadow-md focus:translate-y-0 focus:outline-2 focus:outline-offset-2"
-			style="color: var(--color-text-dark);"
-		>
+	<body class="overflow-x-clip">
+		<a class="skip" href="#main-content">
 			{lang === 'en' ? 'Skip to main content' : 'Zum Hauptinhalt springen'}
 		</a>
 
-	<header class="contents" role="banner">
-	<!-- Hero Image -->
-	<div class="relative w-full overflow-hidden">
-		<img
-			src={`${base}/images/hero.jpg`}
-			alt={lang === 'en'
-				? 'Julia Salomon smiles while holding a bouquet of flowers, beside hand-lettered themes of playful thinking, creative methods, positive climate visions, engagement, imagination and active hope.'
-				: 'Julia Salomon lächelt und hält einen Blumenstrauß. Daneben stehen handgeschriebene Begriffe zu spielerischem Denken, kreativen Methoden, positiven Klimavisionen, Engagement, Vorstellungskraft und aktiver Hoffnung.'}
-			width="1920"
-			height="819"
-			class="w-full h-auto"
-		/>
-	</div>
-
-	<!-- Navigation Wrapper -->
-	<div class="contents sm:sticky sm:top-0 sm:z-40 sm:flex sm:w-full sm:flex-row sm:items-start sm:justify-between sm:px-4 sm:py-3 lg:px-6" style="background-color: var(--color-highlight);">
-
-		<!-- Name Section -->
-		<div class="w-full px-4 py-4 sm:w-auto sm:p-0" style="background-color: var(--color-highlight);">
-			<a href={`${base}/${lang}/`} class="m-0 block text-3xl sm:text-[2rem] font-black drop-shadow-sm" style="color: var(--color-text-dark);">{siteName}</a>
-			<p class="mt-1 text-base sm:text-[1.1rem] font-semibold leading-snug whitespace-pre-line" style="color: var(--color-text-dark); opacity: 0.8;">{subtitle}</p>
-		</div>
-
-		<!-- Nav Section -->
-		<nav
-			aria-label={lang === 'en' ? 'Primary' : 'Hauptnavigation'}
-			class="sticky top-0 z-40 w-full px-2 py-2 shadow-md sm:static sm:w-auto sm:p-0 sm:pt-1 sm:shadow-none"
-			style="background-color: var(--color-highlight);"
-		>
-			<div class="mobile-menu-row flex items-start gap-1.5 sm:hidden">
-				<details class="mobile-menu min-w-0 flex-1">
-					<summary
-						class="min-h-11 rounded-xl border px-3 py-2 text-center font-bold leading-7"
-						style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
-					>
-						{lang === 'en' ? 'Menu' : 'Menü'}
-					</summary>
-					<div class="grid grid-cols-2 gap-1.5 pt-1.5">
-						{navItems.map((item) => {
-							const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
-							return (
-								<a
-									class="flex min-h-11 min-w-0 items-center justify-center rounded-xl border px-1 py-2 text-center text-sm font-bold"
-									style={isActive
-										? "color: var(--color-text-dark); border-color: var(--color-text-dark); background-color: color-mix(in srgb, var(--color-white) 70%, transparent);"
-										: "color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"}
-									href={item.href}
-									aria-current={isActive ? 'page' : undefined}
-								>
-									{item.label}
-								</a>
-							);
-						})}
+		<header class="site-header hem">
+			<div class="site-bar">
+				<div class="brand">
+					<a class="wordmark" href={`${base}/${lang}/`}>{siteName}</a>
+					<p class="tagline">{subtitle}</p>
+				</div>
+				<nav aria-label={lang === 'en' ? 'Primary' : 'Hauptnavigation'}>
+					<div class="mobile-menu-row">
+						<a class="nav-link" href={switchHref} lang={otherLocale} hreflang={otherLocale}>{switchLabel}</a>
+						<details class="mobile-menu">
+							<summary class="nav-link">{lang === 'en' ? 'Menu' : 'Menü'}</summary>
+							<div class="mobile-menu-panel">
+								{links.map((item) => (
+									<a class:list={['nav-link', item.isContact && 'nav-link--contact']} href={item.href} aria-current={item.current}>{item.label}</a>
+								))}
+							</div>
+						</details>
 					</div>
-				</details>
-				<a
-					class="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-center font-bold leading-7"
-					style="color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"
-					href={switchHref}
-					lang={otherLocale}
-					hreflang={otherLocale}
-				>
-					<span aria-hidden="true">🌐</span>
-					{switchLabel}
-				</a>
+					<div class="desktop-menu">
+						{links.map((item) => (
+							<a class:list={['nav-link', item.isContact && 'nav-link--contact']} href={item.href} aria-current={item.current}>{item.label}</a>
+						))}
+					</div>
+				</nav>
 			</div>
-			<div class="desktop-menu hidden w-full grid-cols-2 gap-1.5 sm:grid sm:w-auto md:grid-cols-3">
-				{navItems.map((item) => {
-					const isActive = currentPath === item.href || currentPath === item.href.replace(/\/$/, '');
-					return (
-						<a
-							class="flex min-h-11 min-w-0 items-center justify-center rounded-xl border px-1 py-2 text-center text-sm font-bold leading-tight transition-colors md:min-h-0 md:leading-normal lg:px-3"
-							style={isActive
-								? "color: var(--color-text-dark); border-color: var(--color-text-dark); background-color: color-mix(in srgb, var(--color-white) 70%, transparent);"
-								: "color: var(--color-text-dark); border-color: color-mix(in srgb, var(--color-text-dark) 20%, transparent); background-color: color-mix(in srgb, var(--color-white) 30%, transparent);"}
-							href={item.href}
-							aria-current={isActive ? 'page' : undefined}
-						>
-							{item.label}
-						</a>
-					);
-				})}
-			</div>
-		</nav>
-	</div>
-	</header>
+		</header>
 
-	<main id="main-content" tabindex="-1" class="w-full scroll-mt-40 px-6 py-12 sm:scroll-mt-32 sm:px-12">
-		<slot />
-	</main>
+		<main id="main-content" tabindex="-1">
+			<slot />
+		</main>
 
-	<footer style="background-color: var(--color-bg-cream);">
-		<div class="flex w-full flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
-			<p class="m-0 text-sm" style="color: var(--color-text-dark);">© {new Date().getFullYear()} Julia Salomon</p>
-			<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-				<a class="text-sm font-semibold hover:underline" style="color: var(--color-text-dark);" href={`${base}/${lang}/privacy/`}>
+		<footer class="site-footer hem">
+			<p class="footer-name">{siteName}</p>
+			<div class="footer-row">
+				<p class="lead">{subtitle}</p>
+				<a class="footer-link" href={`${base}/${lang}/privacy/`}>
 					{lang === 'en' ? 'Privacy Notice' : 'Datenschutz'}
 				</a>
-				<a class="inline-flex items-center gap-2 text-sm font-semibold hover:underline" style="color: var(--color-text-dark);" href={switchHref} lang={otherLocale} hreflang={otherLocale}>
-					<span aria-hidden="true">🌐</span>
-					{switchLabel}
-				</a>
+				<a class="footer-link" href={switchHref} lang={otherLocale} hreflang={otherLocale}>{switchLabel}</a>
+				<p>© {new Date().getFullYear()} {siteName}</p>
 			</div>
-		</div>
-	</footer>
-		</div>
+		</footer>
 	</body>
 </html>

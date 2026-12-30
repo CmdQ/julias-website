@@ -50,15 +50,17 @@ References:
 - **URL slugs:** Short, language-neutral: `/about/`, `/zukunft/`, `/training/`, `/creative/`, `/contact/`, `/privacy/`.
 - **Content model (works):**
   Frontmatter: `title`, `description?`.
-- **Assets:** `/src/assets/images/` (Astro-optimized), `/public/images/hero.jpg` (unoptimized).
+  Page head: `heading?`, `lead?` (falls back to `description`), `hero?` (`stage`, `flip`, `showcase`, `banner`), `image?`, `imageAlt?`, `action?`. A page without `hero` renders as a plain text document (Privacy).
+- **Assets:** `/src/assets/images/` (Astro-optimized), `/src/assets/fonts/` (self-hosted, OFL).
 
 ---
 
 ## 5) Visual system (Tailwind)
-- Wide format header image (still to be created, placeholder is ok).
-- **Design tokens:** start with Tailwind defaults; add a tiny brand palette in a global CSS theme layer if needed.
-- **Typography:** consider `@tailwindcss/typography` for Markdown rendering.
-- **Layout:** responsive grid for works (1–2 columns on mobile, 2–4 on desktop).
+- **The system is locked in [design.md](./design.md).** Read it before any visual change.
+- **Design tokens:** `src/styles/tokens.css` is the only place for colours, fonts, sizes and spacing. `base.css` holds element defaults and `global.css` holds the components.
+- **Composition:** pages are MDX with `<section>` elements and the layout classes from `global.css` (`split`, `aside`, `cols`, `rows`, `cream`). Keep the EN and DE structure identical.
+- **Fonts:** never load fonts from a third-party server (GDPR).
+- **Typography plugin:** `@tailwindcss/typography` styles long legal text only.
 
 Reference: Tailwind v4 + Astro via Vite plugin. [3](https://tailwindcss.com/docs/installation/framework-guides/astro)
 ---
